@@ -1,0 +1,174 @@
+<div id="product-content-template">
+  <div
+    class="management-card"
+    id="add-product-card"
+    style="margin-bottom: 2rem"
+  >
+    <h3>
+      <i class="fa-solid fa-circle-plus color-green"></i> Tạo Mặt Hàng
+      Mới Lên Hệ Thống
+    </h3>
+    <div class="form-group">
+      <input
+        type="text"
+        id="product-name"
+        placeholder="Tên sản phẩm thiết bị..."
+      />
+      <input
+        type="number"
+        id="product-cost"
+        placeholder="Giá vốn / Giá nhập (VNĐ)..."
+      />
+      <input
+        type="number"
+        id="product-price"
+        placeholder="Giá bán niêm yết (VNĐ)..."
+      />
+      <input
+        type="number"
+        id="product-quantity"
+        placeholder="Số lượng nhập kho..."
+      />
+      <input
+        type="text"
+        id="product-barcode"
+        placeholder="Mã vạch / Barcode (tùy chọn)..."
+      />
+      <button id="add-btn" type="button" class="primary-btn">
+        <i class="fa-solid fa-plus"></i> Thêm Mặt Hàng
+      </button>
+    </div>
+    
+    <div class="excel-import-section" id="excel-import-card" style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px dashed #cbd5e1; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+      <span style="font-weight: 600; font-size: 0.9rem; color: #475569;"><i class="fa-solid fa-file-excel" style="color: #10b981;"></i> Nhập hàng loạt:</span>
+      <label for="import-excel-file" class="action-btn" style="background-color: #10b981; color: white; padding: 0.6rem 1.2rem; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 0.85rem; border: none; transition: background-color 0.2s;">
+        <i class="fa-solid fa-file-import"></i> Chọn File Excel / CSV
+        <input type="file" id="import-excel-file" accept=".csv,.xlsx" style="display: none;" />
+      </label>
+      <span id="import-status-text" style="font-size: 0.85rem; color: #64748b;">Yêu cầu cột: Tên, Giá Bán, Số Lượng (các cột khác tùy chọn).</span>
+    </div>
+  </div>
+
+  <div class="management-card">
+    <div class="card-header-row" style="display: flex; gap: 1rem; align-items: center;">
+      <input
+        type="text"
+        id="search-input"
+        placeholder="🔍 Lọc tìm kiếm sản phẩm nhanh (Ctrl + F)..."
+        style="flex: 1; height: 42px;"
+      />
+      <button id="scan-barcode-btn" type="button" class="action-btn" style="background-color: #3b82f6; display: flex; align-items: center; gap: 0.5rem; white-space: nowrap; height: 42px; padding: 0 1.25rem; font-weight: 600; border: none; border-radius: 8px; color: white; cursor: pointer;" onclick="openBarcodeScanner()">
+        <i class="fa-solid fa-camera"></i> Quét Mã Vạch (F2)
+      </button>
+    </div>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Tên Sản Phẩm Công Nghệ</th>
+            <th class="column-cost">Giá Vốn (Nhập)</th>
+            <th class="column-price">Giá Bán (Ra)</th>
+            <th>Số Lượng Tồn</th>
+            <th>Thao Tác Nghiệp Vụ</th>
+          </tr>
+        </thead>
+        <tbody id="product-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div id="inventory-content-template">
+  <div class="management-card">
+    <h3>
+      <i class="fa-solid fa-warehouse"></i> Thùng Rác Biến Động (Hàng
+      Hủy / Thất Thoát)
+    </h3>
+    <div class="table-container" style="margin-top: 1rem">
+      <table>
+        <thead>
+          <tr>
+            <th>Tên Sản Phẩm Đã Hủy</th>
+            <th>Giá Vốn Lúc Xóa</th>
+            <th>Số Lượng Hủy / Mất</th>
+            <th>Giá Trị Thất Thoát</th>
+          </tr>
+        </thead>
+        <tbody id="deleted-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div id="quantity-modal" class="modal-overlay">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 id="modal-title">Cập Nhật Kho Sản Phẩm</h3>
+      <button
+        class="close-modal-btn"
+        type="button"
+        onclick="
+          document.getElementById('quantity-modal').classList.remove('open')
+        "
+      >
+        &times;
+      </button>
+    </div>
+    <div class="modal-body">
+      <div style="margin-top: 0.5rem">
+        <label
+          for="modal-qty-input"
+          style="font-size: 0.85rem; color: #64748b; font-weight: 700"
+          >SỐ LƯỢNG THAO TÁC KHO:</label
+        >
+        <input
+          type="number"
+          id="modal-qty-input"
+          placeholder="Nhập số lượng..."
+          style="width: 100%; margin-top: 0.5rem"
+        />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button
+        class="btn-secondary"
+        type="button"
+        onclick="
+          document.getElementById('quantity-modal').classList.remove('open')
+        "
+      >
+        Hủy Bỏ
+      </button>
+      <button
+        id="modal-confirm-btn"
+        type="button"
+        style="
+          color: white;
+          border: none;
+          padding: 0.75rem 1.25rem;
+          border-radius: 8px;
+          font-weight: 600;
+          cursor: pointer;
+        "
+      >
+        Xác Nhận Hệ Thống
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="barcode-modal" class="modal-overlay">
+  <div class="modal-content" style="max-width: 500px; border-top: 5px solid #3b82f6;">
+    <div class="modal-header">
+      <h3><i class="fa-solid fa-camera"></i> Quét Mã Vạch / QR Code</h3>
+      <button class="close-modal-btn" type="button" onclick="closeBarcodeScanner()">&times;</button>
+    </div>
+    <div class="modal-body" style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+      <div id="barcode-reader" style="width: 100%; max-width: 400px; background: #000; border-radius: 8px; overflow: hidden; aspect-ratio: 4/3;"></div>
+      <p id="barcode-scanner-status" style="margin-top: 1rem; color: #64748b; font-size: 0.9rem; font-weight: 500;">Đang khởi động camera...</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" type="button" onclick="closeBarcodeScanner()">Hủy Bỏ</button>
+    </div>
+  </div>
+</div>

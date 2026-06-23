@@ -1,0 +1,179 @@
+<div id="reports-content-template">
+  <div class="management-card">
+    <h3>
+      <i class="fa-solid fa-chart-pie"></i> Báo Cáo Kiểm Kê Tài Chính Hệ
+      Thống
+    </h3>
+
+    <div class="report-summary-grid">
+      <div class="report-stat-card revenue">
+        <div>
+          <span
+            style="font-size: 0.85rem; color: #64748b; font-weight: 600"
+            >DOANH THU THUẦN</span
+          >
+          <h3
+            id="rep-revenue"
+            style="
+              font-size: 1.4rem;
+              color: #10b981;
+              margin-top: 0.25rem;
+            "
+          >
+            0 đ
+          </h3>
+        </div>
+        <i
+          class="fa-solid fa-sack-dollar"
+          style="font-size: 2rem; color: #a7f3d0"
+        ></i>
+      </div>
+
+      <div class="report-stat-card cost">
+        <div>
+          <span
+            style="font-size: 0.85rem; color: #64748b; font-weight: 600"
+            >TỔNG GIÁ VỐN</span
+          >
+          <h3
+            id="rep-cost"
+            style="
+              font-size: 1.4rem;
+              color: #f59e0b;
+              margin-top: 0.25rem;
+            "
+          >
+            0 đ
+          </h3>
+        </div>
+        <i
+          class="fa-solid fa-money-bill-wave"
+          style="font-size: 2rem; color: #fef3c7"
+        ></i>
+      </div>
+
+      <div class="report-stat-card profit" id="profit-card-border">
+        <div>
+          <span
+            style="font-size: 0.85rem; color: #64748b; font-weight: 600"
+            >LỢI NHUẬN THỰC TẾ</span
+          >
+          <h3
+            id="rep-profit"
+            style="
+              font-size: 1.4rem;
+              color: #3b82f6;
+              margin-top: 0.25rem;
+            "
+          >
+            0 đ
+          </h3>
+        </div>
+        <i
+          class="fa-solid fa-chart-line"
+          style="font-size: 2rem; color: #dbeafe"
+        ></i>
+      </div>
+
+      <div class="report-stat-card loss">
+        <div>
+          <span
+            style="font-size: 0.85rem; color: #64748b; font-weight: 600"
+            >THẤT THOÁT / HỦY HÀNG</span
+          >
+          <h3
+            id="rep-loss"
+            style="
+              font-size: 1.4rem;
+              color: #ef4444;
+              margin-top: 0.25rem;
+            "
+          >
+            0 đ
+          </h3>
+        </div>
+        <i
+          class="fa-solid fa-dumpster-fire"
+          style="font-size: 2rem; color: #fee2e2"
+        ></i>
+      </div>
+    </div>
+
+    <div
+      style="
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-top: 1rem;
+        flex-wrap: wrap;
+      "
+    >
+      <button
+        id="export-report-btn"
+        type="button"
+        class="action-btn"
+        onclick="exportReportToExcel()"
+        style="
+          background-color: #0f172a;
+          color: white;
+          padding: 0.85rem 1.25rem;
+          border: none;
+          border-radius: 8px;
+          font-weight: 600;
+          cursor: pointer;
+        "
+      >
+        <i class="fa-solid fa-file-export"></i> Xuất báo cáo
+      </button>
+      <span
+        id="export-report-status"
+        style="color: #064e3b; font-size: 0.95rem"
+      ></span>
+    </div>
+
+    <h4>
+      <i class="fa-solid fa-list-check"></i> Phân Tích Chỉ Số Đơn Hàng
+    </h4>
+    <div class="table-container" style="margin-top: 1rem">
+      <table>
+        <thead>
+          <tr>
+            <th>Chỉ số đơn hàng</th>
+            <th>Số lượng đơn</th>
+            <th>Tổng giá trị dòng tiền</th>
+            <th>Ghi chú vận hành</th>
+          </tr>
+        </thead>
+        <tbody id="report-orders-tbody"></tbody>
+      </table>
+    </div>
+
+    <!-- === BIỂU ĐỒ PHÂN TÍCH DOANH THU & TỒN KHO === -->
+    <div class="reports-charts-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+      <div class="chart-card" style="background: #fff; padding: 1.25rem; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); display: flex; flex-direction: column; align-items: center; border-top: 4px solid #3b82f6;">
+        <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 1rem; color: #1e293b; align-self: flex-start;"><i class="fa-solid fa-chart-bar" style="color: #3b82f6;"></i> Biểu đồ cột Doanh thu theo Mặt Hàng</h3>
+        <img id="chart-revenue" src="" alt="Chưa có dữ liệu vẽ biểu đồ doanh thu" style="max-width: 100%; height: auto; border-radius: 6px; display: none;" />
+      </div>
+      <div class="chart-card" style="background: #fff; padding: 1.25rem; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); display: flex; flex-direction: column; align-items: center; border-top: 4px solid #10b981;">
+        <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 1rem; color: #1e293b; align-self: flex-start;"><i class="fa-solid fa-chart-pie" style="color: #10b981;"></i> Cơ cấu Số Lượng Tồn Kho Thực Tế</h3>
+        <img id="chart-stock-distribution" src="" alt="Chưa có dữ liệu vẽ biểu đồ tồn kho" style="max-width: 100%; height: auto; border-radius: 6px; display: none;" />
+      </div>
+    </div>
+
+    <!-- === TRUNG TÂM SAO LƯU DỮ LIỆU (ANTI-NO-BACKEND) === -->
+    <div class="backup-restore-container" style="background: #fff; padding: 1.25rem; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); margin-top: 2rem; border-top: 4px solid #8b5cf6;">
+      <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; color: #1e293b;"><i class="fa-solid fa-database" style="color: #8b5cf6;"></i> Quản Trị Cơ Sở Dữ Liệu & Sao Lưu (Backup & Restore)</h3>
+      <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Đề phòng rủi ro trình duyệt tự động xóa cache lịch sử. Hãy tải bản sao lưu dữ liệu (.json) về máy tính định kỳ.</p>
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
+        <button id="backup-btn" type="button" class="action-btn" style="background-color: #8b5cf6; color: white; font-weight: 600; padding: 0.75rem 1.25rem; border-radius: 8px; border: none; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;" onclick="backupData()">
+          <i class="fa-solid fa-cloud-arrow-down"></i> Tải bản Sao Lưu (JSON)
+        </button>
+        <label for="restore-file-input" class="action-btn" style="background-color: #64748b; color: white; font-weight: 600; padding: 0.75rem 1.25rem; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem;">
+          <i class="fa-solid fa-cloud-arrow-up"></i> Khôi Phục Dữ Liệu từ File
+          <input type="file" id="restore-file-input" accept=".json" style="display: none;" />
+        </label>
+        <span id="backup-status-text" style="font-size: 0.85rem; font-weight: 500;"></span>
+      </div>
+    </div>
+  </div>
+</div>

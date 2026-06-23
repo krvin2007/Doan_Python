@@ -1,0 +1,240 @@
+<div id="order-content-template">
+  <div class="management-card">
+    <div class="gcp-filter-container">
+      <div class="filter-row-inputs">
+        <select class="gcp-select" id="filter-status">
+          <option value="all">Tất cả trạng thái</option>
+          <option value="paid">Đã thanh toán</option>
+          <option value="kiemtuan">Kiểm kho</option>
+          <option value="return_pending">Chờ duyệt hoàn tiền</option>
+          <option value="exchange_pending">Chờ duyệt đổi hàng</option>
+          <option value="refunded">Đã hoàn trả kho</option>
+        </select>
+        <select class="gcp-select" id="filter-category">
+          <option value="all">Tất cả danh mục</option>
+          <option value="Xuất bán hàng">Xuất kho bán lẻ</option>
+          <option value="Nhập kho">Nhập kho bổ sung</option>
+          <option value="Xóa danh mục">
+            Xóa danh mục / Thất thoát
+          </option>
+        </select>
+
+        <input
+          type="text"
+          id="search-order"
+          placeholder="Tìm kiếm mã đơn hoặc tên sản phẩm..."
+        />
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th width="15%">THỜI GIAN</th>
+            <th width="12%">MÃ ĐƠN</th>
+            <th width="28%">NỘI DUNG CHI TIẾT</th>
+            <th width="15%">GIÁ TRỊ ĐƠN</th>
+            <th width="15%">TRẠNG THÁI</th>
+            <th width="15%">THAO TÁC</th>
+          </tr>
+        </thead>
+        <tbody id="orders-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div id="cart-content-template">
+  <div class="management-card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; gap: 1rem; flex-wrap: wrap;">
+      <h3 style="margin: 0; display: flex; align-items: center; gap: 0.5rem;">
+        <i class="fa-solid fa-basket-shopping" style="color: #f59e0b;"></i> Giỏ Hàng Thanh Toán Hàng Loạt
+      </h3>
+      <button id="scan-cart-barcode-btn" type="button" class="action-btn" style="background-color: #f59e0b; display: flex; align-items: center; gap: 0.5rem; white-space: nowrap; height: 42px; padding: 0 1.25rem; font-weight: 600; border: none; border-radius: 8px; color: white; cursor: pointer;" onclick="openBarcodeScanner()">
+        <i class="fa-solid fa-camera"></i> Quét Mã Vạch (F2)
+      </button>
+    </div>
+    <div id="cart-content">
+      <!-- Được tạo động từ Python/JS -->
+    </div>
+  </div>
+</div>
+
+<div id="modal-cancel-refund" class="modal-overlay">
+  <div
+    class="modal-content"
+    style="max-width: 450px; border-top: 5px solid #ef4444"
+  >
+    <div class="modal-header">
+      <h3>
+        <i class="fa-solid fa-circle-xmark"></i> Yêu Cầu Hủy Đơn & Hoàn Tiền
+      </h3>
+      <button
+        class="close-modal-btn"
+        type="button"
+        onclick="
+          document
+            .getElementById('modal-cancel-refund')
+            .classList.remove('open')
+        "
+      >
+        &times;
+      </button>
+    </div>
+    <div class="modal-body">
+      <p style="margin-bottom: 1rem; color: #475569; font-size: 0.9rem">
+        Đang xử lý đơn:
+        <span id="cancel-modal-oid" style="font-weight: 700; color: #ef4444"
+          >DH000</span
+        >
+      </p>
+      <label
+        style="
+          font-weight: 700;
+          font-size: 0.85rem;
+          color: #1e293b;
+          display: block;
+          margin-bottom: 0.5rem;
+        "
+        >LÝ DO HỦY ĐƠN:</label
+      >
+      <textarea
+        id="cancel-reason-text"
+        rows="3"
+        class="gcp-select"
+        style="width: 100%; height: auto; resize: none"
+        placeholder="Nhập lý do..."
+      ></textarea>
+
+      <p
+        class="error-text"
+        id="cancel-error-msg"
+        style="
+          margin-top: 0.5rem;
+          min-height: 20px;
+          color: #ef4444;
+          font-size: 0.85rem;
+        "
+      ></p>
+    </div>
+    <div class="modal-footer">
+      <button
+        class="btn-secondary"
+        type="button"
+        onclick="
+          document
+            .getElementById('modal-cancel-refund')
+            .classList.remove('open')
+        "
+      >
+        Đóng lại
+      </button>
+      <button
+        id="cancel-submit-btn"
+        type="button"
+        style="
+          background-color: #ef4444;
+          color: white;
+          border: none;
+          padding: 0.75rem 1.25rem;
+          border-radius: 8px;
+          font-weight: 600;
+          cursor: pointer;
+        "
+      >
+        Xác Nhận Hủy Đơn
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-exchange-product" class="modal-overlay">
+  <div
+    class="modal-content"
+    style="max-width: 450px; border-top: 5px solid #3b82f6"
+  >
+    <div class="modal-header">
+      <h3>
+        <i class="fa-solid fa-arrows-rotate"></i> Yêu Cầu Đổi Trả Sản Phẩm
+      </h3>
+      <button
+        class="close-modal-btn"
+        type="button"
+        onclick="
+          document
+            .getElementById('modal-exchange-product')
+            .classList.remove('open')
+        "
+      >
+        &times;
+      </button>
+    </div>
+    <div class="modal-body">
+      <p style="margin-bottom: 1rem; color: #475569; font-size: 0.9rem">
+        Đang đổi trả đơn:
+        <span
+          id="exchange-modal-oid"
+          style="font-weight: 700; color: #3b82f6"
+          >DH000</span
+        >
+      </p>
+      <label
+        style="
+          font-weight: 700;
+          font-size: 0.85rem;
+          color: #1e293b;
+          display: block;
+          margin-bottom: 0.5rem;
+        "
+        >LÝ DO ĐỔI TRẢ MẶT HÀNG:</label
+      >
+      <textarea
+        id="exchange-reason-text"
+        rows="3"
+        class="gcp-select"
+        style="width: 100%; height: auto; resize: none"
+        placeholder="Nhập lý do lỗi..."
+      ></textarea>
+
+      <p
+        class="error-text"
+        id="cancel-error-msg"
+        style="
+          margin-top: 0.5rem;
+          min-height: 20px;
+          color: #ef4444;
+          font-size: 0.85rem;
+        "
+      ></p>
+    </div>
+    <div class="modal-footer">
+      <button
+        class="btn-secondary"
+        type="button"
+        onclick="
+          document
+            .getElementById('modal-exchange-product')
+            .classList.remove('open')
+        "
+      >
+        Đóng lại
+      </button>
+      <button
+        id="exchange-submit-btn"
+        type="button"
+        style="
+          background-color: #3b82f6;
+          color: white;
+          border: none;
+          padding: 0.75rem 1.25rem;
+          border-radius: 8px;
+          font-weight: 600;
+          cursor: pointer;
+        "
+      >
+        Xác Nhận Đổi Hàng
+      </button>
+    </div>
+  </div>
+</div>

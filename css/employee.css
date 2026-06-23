@@ -1,0 +1,21 @@
+/* ======================================================== */
+/* 6. EMPLOYEE MANAGEMENT & ROLE PERMISSION BADGES          */
+/* ======================================================== */
+
+.role-badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.role-badge.manager {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+}
+.role-badge.staff {
+  background: rgba(59, 130, 246, 0.15);
+  color: #3b82f6;
+}
